@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advisor Assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f1;color:#132c29;font-family:system-ui,sans-serif;line-height:1.5}a{color:#24594b}header,main{max-width:1100px;margin:auto;padding:1.5rem}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dce4da}header a{text-decoration:none;font-weight:700}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}h1{font-size:clamp(2.4rem,5vw,4rem);margin:.5rem 0}h2{font-size:1.5rem;margin:0 0 1rem}.intro{color:#586f69;max-width:720px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2rem}.card{background:white;border:1px solid #e0e8df;border-radius:1rem;padding:1.5rem}label{display:block;font-size:.9rem;font-weight:650;margin:1rem 0 .4rem}input,textarea,select{font:inherit;width:100%;padding:.75rem;border:1px solid #b8c8be;border-radius:.5rem;color:#132c29;background:white}textarea{min-height:220px;resize:vertical}button{font:inherit;border:0;border-radius:99px;padding:.85rem 1.25rem;background:#24594b;color:white;cursor:pointer;font-weight:650}button:disabled{opacity:.6;cursor:wait}.secondary{background:#e8f0e7;color:#24594b}.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}.hint{color:#586f69;font-size:.85rem}.output{white-space:pre-wrap;overflow-wrap:anywhere;min-height:250px;color:#354b43}.status{min-height:1.5em;color:#83402e;font-size:.9rem}details{margin-top:1.5rem}summary{cursor:pointer;font-weight:650}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #88b87f;outline-offset:2px}@media(max-width:720px){.layout{grid-template-columns:1fr}header,main{padding:1rem}}
+</style>
+</head>
+<body>
+<header><a href="index.html">advisor / assistant</a><a href="index.html">Home</a></header>
+<main>
+  <h1>Your work, a little lighter.</h1>
+  <p class="intro">Prepare for meetings, organize notes, draft planning outlines, and write follow-ups with an AI assistant built around your workflow.</p>
+  <details><summary>Connect your OpenAI API key</summary><label for="api-key">API key</label><input id="api-key" type="password" autocomplete="off" placeholder="Enter your API key"><p class="hint">Your key stays in this page's memory and is cleared when you close or reload it. It is sent directly to OpenAI with each request. API usage may incur charges. Use a restricted key and a trusted device.</p></details>
+  <div class="layout">
+    <section class="card" aria-labelledby="input-title"><h2 id="input-title">What are you working on?</h2>
+      <form id="assistant-form">
+        <label for="task">Choose a task</label><select id="task"><option value="meeting">Prepare for a client meeting</option><option value="notes">Organize meeting notes</option><option value="plan">Draft a financial planning outline</option><option value="followup">Draft a client follow-up</option></select>
+        <label for="context">Details and context</label><textarea id="context" required placeholder="For example, share the client's goals, your meeting notes, and any questions you want to cover."></textarea>
+        <p class="hint">Use fictional or anonymized information. Your input is sent to OpenAI for processing. Avoid names, account numbers, and other sensitive client details.</p>
+        <button id="generate" type="submit">Generate draft</button>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="output-title"><h2 id="output-title">Your draft</h2><p class="hint">Review and verify every draft before using or sharing it. You remain responsible for financial advice and client communications.</p><div class="status" id="status" role="status" aria-live="polite"></div><div id="output" class="output">Your draft will appear here.</div><div class="actions"><button class="secondary" id="copy" type="button" disabled>Copy draft</button><button class="secondary" id="clear" type="button">Clear</button></div></section>
+  </div>
+</main>
+<script src="assistant.js"></script>
+</body>
+</html>

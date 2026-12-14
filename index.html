@@ -3,38 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The personal homepage of hannah325.">
-  <title>hannah325</title>
+  <meta name="description" content="An AI assistant concept designed to help financial advisors prepare, plan, and stay connected with clients.">
+  <title>An AI assistant for financial advisors</title>
   <style>
+    :root { color-scheme: light; --ink: #132c29; --muted: #586f69; --green: #24594b; --lime: #d9ebae; --cream: #f7f8f1; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: #f6f4ef; color: #252a26; font-family: system-ui, sans-serif; }
-    main { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
-    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d5d9d0; padding-bottom: 1.25rem; }
-    .brand { font-weight: 700; letter-spacing: -.03em; }
-    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .25em; }
-    a:focus-visible { outline: 2px solid #49765d; outline-offset: 4px; }
-    .intro { padding: clamp(5rem, 15vw, 10rem) 0; }
-    .eyebrow { color: #49765d; font-size: .8rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    h1 { max-width: 700px; margin: 1rem 0; font-family: Georgia, serif; font-size: clamp(3.5rem, 9vw, 6.5rem); font-weight: 400; letter-spacing: -.055em; line-height: 1.02; }
-    .intro p { max-width: 36rem; color: #59635b; font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.7; }
-    .button { display: inline-block; margin-top: 1.5rem; padding: .9rem 1.25rem; border-radius: 999px; background: #315d46; color: white; text-decoration: none; }
-    .button:hover { background: #244735; }
-    footer { border-top: 1px solid #d5d9d0; padding-top: 1.25rem; color: #59635b; font-size: .9rem; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: system-ui, -apple-system, sans-serif; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #a9d278; outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 3rem)); margin: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.6rem 0; }
+    .brand { font-weight: 750; letter-spacing: -.04em; font-size: 1.25rem; text-decoration: none; }
+    .brand span { color: #709c57; }
+    nav { display: flex; align-items: center; gap: 1.8rem; font-size: .9rem; }
+    nav a { text-decoration: none; }
+    .nav-link { border: 1px solid #a9b9af; border-radius: 99px; padding: .7rem 1.1rem; }
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 5rem; padding: 6rem 0 7rem; }
+    .eyebrow { color: #557a56; text-transform: uppercase; font-size: .72rem; font-weight: 750; letter-spacing: .15em; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.045em; }
+    h1 { font-size: clamp(3.4rem, 6vw, 5.8rem); line-height: 1.02; margin: 1.3rem 0; }
+    .lead { color: var(--muted); font-size: 1.13rem; line-height: 1.75; max-width: 34rem; }
+    .button { display: inline-block; background: var(--green); color: white; text-decoration: none; padding: 1rem 1.35rem; border-radius: 99px; font-weight: 650; margin-top: 1.2rem; }
+    .button:hover { background: #183f35; }
+    .visual { background: #dce8d8; border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 3.5rem); }
+    .panel { background: #fff; border-radius: 1rem; padding: 1.6rem; box-shadow: 0 20px 55px #173e2b19; }
+    .panel-top { display: flex; justify-content: space-between; color: #6d8078; font-size: .75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #edf0eb; }
+    .panel h3 { font-family: Georgia, serif; font-size: 1.7rem; font-weight: 400; margin: 1.6rem 0 .4rem; }
+    .panel p { color: var(--muted); font-size: .85rem; line-height: 1.6; }
+    .task { display: flex; gap: .85rem; padding: .9rem 0; border-top: 1px solid #edf0eb; font-size: .85rem; }
+    .check { display: grid; place-items: center; flex: 0 0 1.4rem; height: 1.4rem; border-radius: 50%; background: #e3f0dc; color: #31694b; }
+    .note { color: #647a6b; font-size: .75rem; text-align: center; margin: 1.1rem 0 0; }
+    .features { background: #e9eee5; padding: 6rem 0; }
+    h2 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.08; max-width: 700px; margin: 1rem 0 3rem; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .card { background: #f9faf6; border-radius: 1rem; padding: 1.5rem; min-height: 220px; }
+    .number { color: #698d69; font-size: .75rem; font-weight: 700; }
+    .card h3 { margin: 2rem 0 .7rem; font-size: 1.05rem; }
+    .card p, .closing p { color: var(--muted); line-height: 1.7; font-size: .95rem; }
+    .closing { padding: 6rem 0; max-width: 760px; }
+    .closing h2 { margin-bottom: 1.25rem; }
+    footer { border-top: 1px solid #dce4da; padding: 1.5rem 0; color: var(--muted); font-size: .8rem; }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 0; } .grid { grid-template-columns: repeat(2, 1fr); } .features, .closing { padding: 4rem 0; } }
+    @media (max-width: 480px) { .wrap { width: min(100% - 2rem, 1160px); } nav { gap: .8rem; } .grid { grid-template-columns: 1fr; } .card { min-height: auto; } .card h3 { margin-top: 1.3rem; } }
   </style>
 </head>
 <body>
-  <main>
+  <div class="wrap">
     <header>
-      <span class="brand">hannah325.</span>
-      <a href="https://github.com/hannah325">GitHub ↗</a>
+      <a class="brand" href="#top">advisor<span> / </span>assistant</a>
+      <nav aria-label="Main navigation"><a href="#how-it-helps">The idea</a><a class="nav-link" href="#vision">Our vision ↗</a></nav>
     </header>
-    <section class="intro" aria-labelledby="welcome">
-      <span class="eyebrow">A little corner of the internet</span>
-      <h1 id="welcome">Hello, and welcome.</h1>
-      <p>I'm glad you're here. This is my space to share what I'm working on and what I'm learning along the way.</p>
-      <a class="button" href="https://github.com/hannah325">Find me on GitHub ↗</a>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">An AI assistant for financial advisors</div>
+          <h1 id="hero-title">More time for the people who count.</h1>
+          <p class="lead">Imagine an intelligent assistant that helps with the work behind every client relationship, so you can spend more time giving thoughtful advice.</p>
+          <a class="button" href="assistant.html">Open the assistant &nbsp; ↗</a>
+        </div>
+        <div class="visual" aria-label="Illustration of an assistant's meeting preparation checklist">
+          <div class="panel">
+            <div class="panel-top"><strong>YOUR ASSISTANT</strong><span>MEETING PREP</span></div>
+            <h3>Ready for what's next.</h3>
+            <p>A little help before, during, and after every client conversation.</p>
+            <div class="task"><span class="check">✓</span><span>Prepare for the conversation</span></div>
+            <div class="task"><span class="check">✓</span><span>Organize notes and next steps</span></div>
+            <div class="task"><span class="check">✓</span><span>Keep client goals in view</span></div>
+          </div>
+          <p class="note">A glimpse of the concept</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <section class="features" id="how-it-helps" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="eyebrow">A little more room to focus</div>
+      <h2 id="features-title">Support for the work behind the advice.</h2>
+      <div class="grid">
+        <article class="card"><span class="number">01 / PREPARE</span><h3>Meeting preparation</h3><p>Bring client context and key talking points together before each conversation.</p></article>
+        <article class="card"><span class="number">02 / CAPTURE</span><h3>Notes and follow-ups</h3><p>Turn meeting notes into clear takeaways and next steps to review.</p></article>
+        <article class="card"><span class="number">03 / PLAN</span><h3>Financial planning</h3><p>Organize information and help draft plans around each client's goals.</p></article>
+        <article class="card"><span class="number">04 / CONNECT</span><h3>Client relationships</h3><p>Keep track of important details and make it easier to stay in touch.</p></article>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="closing" id="vision">
+      <div class="eyebrow">The vision</div>
+      <h2>Great advice starts with a real connection.</h2>
+      <p>Financial advisors do their best work when they can be present for their clients. This concept explores how AI could help lighten the administrative load and give advisors more room to grow their practice while keeping relationships at the heart of it.</p>
     </section>
-    <footer>Made by hannah325</footer>
-  </main>
+    <footer>Advisor Assistant · An idea for a more personal way to work.</footer>
+  </div>
 </body>
 </html>
